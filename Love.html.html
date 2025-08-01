@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubbly Hearts Wall</title>
+    <style>
+	
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: pink;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+/* The container for the wall of hearts */
+.heart-wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 20px;
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; /* Place hearts behind the text */
+}
+
+/* The heart itself */
+.heart {
+    position: relative;
+    justify-self: center;
+    align-self: center;
+    width: 50px;
+    height: 50px;
+    background-color: #e21818;
+    box-shadow: 0 0 10px rgba(226, 24, 24, 0.4);
+    transform: rotate(-45deg);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+/* The top rounded parts of the heart */
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: #e21818;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -25px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 25px;
+}
+
+/* Variations for different heart sizes */
+.heart.large {
+    width: 70px;
+    height: 70px;
+    animation-duration: 2.5s;
+    animation-delay: 0.5s;
+}
+.heart.large::before,
+.heart.large::after {
+    width: 70px;
+    height: 70px;
+}
+.heart.large::before {
+    top: -35px;
+}
+.heart.large::after {
+    left: 35px;
+}
+
+.heart.small {
+    width: 30px;
+    height: 30px;
+    animation-duration: 1.5s;
+    animation-delay: 1s;
+}
+.heart.small::before,
+.heart.small::after {
+    width: 30px;
+    height: 30px;
+}
+.heart.small::before {
+    top: -15px;
+}
+.heart.small::after {
+    left: 15px;
+}
+
+
+/* The pulse animation for the heart */
+@keyframes pulse {
+    0%, 100% {
+        transform: rotate(-45deg) scale(1);
+        box-shadow: 0 0 10px rgba(226, 24, 24, 0.4);
+    }
+    50% {
+        transform: rotate(-45deg) scale(1.2);
+        box-shadow: 0 0 20px rgba(226, 24, 24, 0.8);
+    }
+}
+
+/* Styling for the centered message */
+.message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2; /* Place text on top of the hearts */
+    text-align: center;
+    color: green;
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.8);
+}
+
+.message h1 {
+    font-size: 3em;
+    font-weight: bold;
+    color:black;
+}
+    </style>
+</head>
+<body>
+
+    <div class="heart-wall">
+        <div class="heart"></div>
+        <div class="heart large"></div>
+        <div class="heart small"></div>
+        <div class="heart"></div>
+        <div class="heart large"></div>
+        <div class="heart small"></div>
+        <div class="heart"></div>
+        <div class="heart large"></div>
+        <div class="heart small"></div>
+        <div class="heart"></div>
+        <div class="heart large"></div>
+        <div class="heart small"></div>
+        <div class="heart"></div>
+        <div class="heart large"></div>
+        <div class="heart small"></div>
+        <div class="heart"></div>
+        <div class="heart large"></div>
+        <div class="heart small"></div>
+        <div class="heart"></div>
+        <div class="heart large"></div>
+        <div class="heart small"></div>
+        </div>
+
+    <div class="message">
+        <h1>I LOVE YOU SO MUCH ASHIII</h1>
+    </div>
+
+</body>
+</html>
